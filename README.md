@@ -7,7 +7,7 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-# 📝 Todo List em Laravel
+# 📝 ToDoList em Laravel
 
 Um sistema completo de gerenciamento de tarefas desenvolvido com PHP Laravel 11.
 
