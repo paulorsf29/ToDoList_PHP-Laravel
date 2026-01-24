@@ -12,7 +12,12 @@ class TaskController extends Controller
      */
     public function index()
     {
-        //
+        $task = Task:: orderBy('completo')
+        ->orderBy('due_date')
+        ->orderBy('prioridade','descricao')
+        ->paginate(10);
+
+    return view('task.index', compact('tasks'));
     }
 
     /**
@@ -20,7 +25,7 @@ class TaskController extends Controller
      */
     public function create()
     {
-        //
+        return view('task.create');
     }
 
     /**
@@ -28,7 +33,18 @@ class TaskController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'titulo' => 'required|string|max:255',
+            'descricao'=>'nullable|string',
+            'due_date' => 'nullable|date',
+            'prioridade'=>'required|integer|between:1,3'
+        ]);
+
+        Task::create($validated);
+
+        return redirect()->route('tasks.index')
+                        ->with('success', 'tarefa criada');
+
     }
 
     /**
@@ -36,7 +52,7 @@ class TaskController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return view('tasks.show', compact('task'));
     }
 
     /**
@@ -44,22 +60,49 @@ class TaskController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('tasks.edit', compact('task'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Task $task)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'due_date' => 'nullable|date',
+            'priority' => 'required|integer|between:1,3',
+            'completed' => 'boolean'
+        ]);
+
+        $task->update($validated);
+
+         return redirect()->route('tasks.index')
+                         ->with('success', 'Tarefa atualizada com sucesso!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Task $task)
     {
-        //
+        $task->delete();
+
+        return back()->with('success','tarefa concluida');
+    }
+
+    public function complete(Task $task)
+    {
+        $task->update(['completed' => true]);
+
+        return back()->with('success', 'Tarefa marcada como concluída!');
+    }
+
+     public function pending(Task $task)
+    {
+        $task->update(['completed' => false]);
+
+        return back()->with('success', 'Tarefa marcada como pendente!');
     }
 }
