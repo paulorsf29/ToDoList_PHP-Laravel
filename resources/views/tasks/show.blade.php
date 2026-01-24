@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', $task->title)
+@section('title', $task->titulo)
 
 @section('content')
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="mb-0">Detalhes da Tarefa</h5>
         <div>
-            <span class="badge bg-{{ $task->completed ? 'success' : 'warning' }}">
-                {{ $task->completed ? 'Concluída' : 'Pendente' }}
+            <span class="badge bg-{{ $task->completo ? 'success' : 'warning' }}">
+                {{ $task->completo ? 'Concluída' : 'Pendente' }}
             </span>
         </div>
     </div>
@@ -16,12 +16,12 @@
     <div class="card-body">
         <div class="row">
             <div class="col-md-8">
-                <h4>{{ $task->title }}</h4>
+                <h4>{{ $task->titulo }}</h4>
                 
-                @if($task->description)
+                @if($task->descricao)
                     <div class="mt-4">
                         <h6>Descrição:</h6>
-                        <p class="text-muted">{{ $task->description }}</p>
+                        <p class="text-muted">{{ $task->descricao }}</p>
                     </div>
                 @endif
                 
@@ -41,17 +41,17 @@
                                     3 => 'Alta'
                                 ];
                             @endphp
-                            <span class="badge bg-{{ $priorityColors[$task->priority] }}">
-                                {{ $priorityLabels[$task->priority] }}
+                            <span class="badge bg-{{ $priorityColors[$task->prioridade] }}">
+                                {{ $priorityLabels[$task->prioridade] }}
                             </span>
                         </div>
                         
                         <div class="col-md-6">
                             <h6>Data de Vencimento:</h6>
                             <p>
-                                @if($task->due_date)
-                                    {{ $task->due_date->format('d/m/Y') }}
-                                    @if($task->due_date->isPast() && !$task->completed)
+                                @if($task->data_vencimento)
+                                    {{ $task->data_vencimento->format('d/m/Y') }}
+                                    @if($task->data_vencimento->isPast() && !$task->completo)
                                         <span class="badge bg-danger ms-2">Atrasada</span>
                                     @endif
                                 @else
@@ -81,15 +81,15 @@
         </a>
         
         <div class="btn-group">
-            @if(!$task->completed)
-                <form action="{{ route('tasks.complete', $task) }}" method="POST" class="d-inline">
+            @if(!$task->completo)
+                <form action="{{ route('tasks.concluir', $task) }}" method="POST" class="d-inline">
                     @csrf
                     <button type="submit" class="btn btn-success">
                         <i class="fas fa-check"></i> Marcar como Concluída
                     </button>
                 </form>
             @else
-                <form action="{{ route('tasks.pending', $task) }}" method="POST" class="d-inline">
+                <form action="{{ route('tasks.pendente', $task) }}" method="POST" class="d-inline">
                     @csrf
                     <button type="submit" class="btn btn-warning">
                         <i class="fas fa-undo"></i> Marcar como Pendente

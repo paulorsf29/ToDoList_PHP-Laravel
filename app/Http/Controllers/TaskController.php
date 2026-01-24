@@ -2,106 +2,85 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
+use App\Models\Task;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $task = Task:: orderBy('completo')
-        ->orderBy('due_date')
-        ->orderBy('prioridade','descricao')
-        ->paginate(10);
-
-    return view('task.index', compact('tasks'));
+        $tasks = Task::orderBy('completo')
+            ->orderBy('data_vencimento')
+            ->orderBy('prioridade', 'desc')
+            ->paginate(10);
+        
+        return view('tasks.index', compact('tasks'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('task.create');
+        return view('tasks.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
             'titulo' => 'required|string|max:255',
-            'descricao'=>'nullable|string',
-            'due_date' => 'nullable|date',
-            'prioridade'=>'required|integer|between:1,3'
+            'descricao' => 'nullable|string',
+            'data_vencimento' => 'nullable|date|after_or_equal:today',
+            'prioridade' => 'required|integer|between:1,3'
         ]);
 
         Task::create($validated);
 
         return redirect()->route('tasks.index')
-                        ->with('success', 'tarefa criada');
-
+                         ->with('success', 'Tarefa criada com sucesso!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Task $task)
     {
         return view('tasks.show', compact('task'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(Task $task)
     {
         return view('tasks.edit', compact('task'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Task $task)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'due_date' => 'nullable|date',
-            'priority' => 'required|integer|between:1,3',
-            'completed' => 'boolean'
+            'titulo' => 'required|string|max:255',
+            'descricao' => 'nullable|string',
+            'data_vencimento' => 'nullable|date|after_or_equal:today',
+            'prioridade' => 'required|integer|between:1,3',
+            'completo' => 'boolean'
         ]);
 
         $task->update($validated);
 
-         return redirect()->route('tasks.index')
+        return redirect()->route('tasks.index')
                          ->with('success', 'Tarefa atualizada com sucesso!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Task $task)
     {
         $task->delete();
 
-        return back()->with('success','tarefa concluida');
+        return redirect()->route('tasks.index')
+                         ->with('success', 'Tarefa excluída com sucesso!');
     }
 
-    public function complete(Task $task)
+    public function concluir(Task $task)
     {
-        $task->update(['completed' => true]);
+        $task->update(['completo' => true]);
 
         return back()->with('success', 'Tarefa marcada como concluída!');
     }
 
-     public function pending(Task $task)
+    public function pendente(Task $task)
     {
-        $task->update(['completed' => false]);
+        $task->update(['completo' => false]);
 
         return back()->with('success', 'Tarefa marcada como pendente!');
     }

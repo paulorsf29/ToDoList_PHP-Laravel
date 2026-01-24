@@ -30,13 +30,13 @@
                     </thead>
                     <tbody>
                         @foreach($tasks as $task)
-                        <tr class="{{ $task->completed ? 'table-success' : '' }}">
+                        <tr class="{{ $task->completo ? 'table-success' : '' }}">
                             <td>
-                                @if($task->completed)
+                                @if($task->completo)
                                     <span class="badge bg-success">
                                         <i class="fas fa-check"></i> Concluída
                                     </span>
-                                @elseif($task->due_date && $task->due_date->isPast())
+                                @elseif($task->data_vencimento && $task->data_vencimento->isPast())
                                     <span class="badge bg-danger">
                                         <i class="fas fa-exclamation-triangle"></i> Atrasada
                                     </span>
@@ -46,7 +46,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td>{{ $task->title }}</td>
+                            <td>{{ $task->titulo }}</td>
                             <td>
                                 @php
                                     $priorityColors = [
@@ -60,17 +60,17 @@
                                         3 => 'Alta'
                                     ];
                                 @endphp
-                                <span class="badge bg-{{ $priorityColors[$task->priority] }}">
-                                    {{ $priorityLabels[$task->priority] }}
+                                <span class="badge bg-{{ $priorityColors[$task->prioridade] }}">
+                                    {{ $priorityLabels[$task->prioridade] }}
                                 </span>
                             </td>
                             <td>
-                                {{ $task->due_date ? $task->due_date->format('d/m/Y') : '-' }}
+                                {{ $task->data_vencimento ? $task->data_vencimento->format('d/m/Y') : '-' }}
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    @if(!$task->completed)
-                                        <form action="{{ route('tasks.complete', $task) }}" 
+                                    @if(!$task->completo)
+                                        <form action="{{ route('tasks.concluir', $task) }}" 
                                               method="POST" class="d-inline">
                                             @csrf
                                             <button type="submit" class="btn btn-success btn-sm">
@@ -78,7 +78,7 @@
                                             </button>
                                         </form>
                                     @else
-                                        <form action="{{ route('tasks.pending', $task) }}" 
+                                        <form action="{{ route('tasks.pendente', $task) }}" 
                                               method="POST" class="d-inline">
                                             @csrf
                                             <button type="submit" class="btn btn-warning btn-sm">

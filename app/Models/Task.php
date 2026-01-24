@@ -2,41 +2,40 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'title',
+        'titulo',
         'descricao',
         'completo',
-        'due_date',
+        'data_vencimento',
         'prioridade'
     ];
 
-    protected $cast = [
+    protected $casts = [
         'completo' => 'boolean',
-        'due_date' => 'date',
+        'data_vencimento' => 'date',
     ];
-    public function escopoPendente($query){
+
+    // Scopes (métodos de consulta)
+    public function scopePendentes($query)
+    {
         return $query->where('completo', false);
     }
 
-    public function escopoAtrasado($query){
-        return $query-> where('completo', false);
-    }
-
-    public function escopoCompleto($query){
-        return $query-> where('completo', true);
-    }
-
-    public function scopoAtrasado($query)
+    public function scopeConcluidas($query)
     {
-        return $query->where('due_date', '<', now())
-                     ->where('completed', false);
+        return $query->where('completo', true);
+    }
+
+    public function scopeAtrasadas($query)
+    {
+        return $query->where('data_vencimento', '<', now())
+                     ->where('completo', false);
     }
 }
