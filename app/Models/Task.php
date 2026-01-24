@@ -22,7 +22,7 @@ class Task extends Model
         'data_vencimento' => 'date',
     ];
 
-    // Scopes (métodos de consulta)
+    //métodos de consulta
     public function scopePendentes($query)
     {
         return $query->where('completo', false);

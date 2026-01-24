@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
-            $table->string('titulo');              // 'titulo' em vez de 'title'
-            $table->text('descricao')->nullable(); // 'descricao' em vez de 'description'
-            $table->boolean('completo')->default(false); // 'completo' em vez de 'completed'
-            $table->date('data_vencimento')->nullable(); // Sugiro 'data_vencimento' em vez de 'due_date'
-            $table->integer('prioridade')->default(1);   // 'prioridade' em vez de 'priority'
+            $table->string('titulo');              
+            $table->text('descricao')->nullable(); 
+            $table->boolean('completo')->default(false); 
+            $table->date('data_vencimento')->nullable(); 
+            $table->integer('prioridade')->default(1);  
             $table->timestamps();
         });
     }
