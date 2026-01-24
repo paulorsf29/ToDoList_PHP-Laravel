@@ -22,15 +22,14 @@ Um sistema completo de gerenciamento de tarefas desenvolvido com PHP Laravel 11.
 - **Ferramentas:** Composer, Node.js
 
 ## 📋 Funcionalidades
-- ✅ CRUD completo de tarefas
-- ✅ Marcar como concluída/pendente
-- ✅ Sistema de prioridades (Baixa, Média, Alta)
-- ✅ Data de vencimento com alertas
-- ✅ Filtros automáticos (pendentes, atrasadas, concluídas)
-- ✅ Interface responsiva e moderna
-- ✅ Paginação de resultados
-- ✅ Validação de formulários
-
+-  CRUD completo de tarefas
+-  Marcar como concluída/pendente
+-  Sistema de prioridades (Baixa, Média, Alta)
+-  Data de vencimento com alertas
+-  Filtros automáticos (pendentes, atrasadas, concluídas)
+-  Interface responsiva e moderna
+-  Paginação de resultados
+-  Validação de formulários
 
 ## ⚡ Instalação Rápida
 
