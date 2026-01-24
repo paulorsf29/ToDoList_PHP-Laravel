@@ -1,24 +1,109 @@
-*.log
-.DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.fleet
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+# Laravel & PHP
 /node_modules
-/public/build
 /public/hot
 /public/storage
 /storage/*.key
-/storage/pail
-/vendor
+/storage/app/public/*
+!/storage/app/public/.gitkeep
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/debugbar/*
+!/storage/debugbar/.gitkeep
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+
+# Environment
+/.env
+/.env.backup
+/.env.production
+/.env.testing
+/.phpunit.result.cache
 Homestead.json
 Homestead.yaml
+.env.*.local
+
+# Composer
+/vendor
+composer.phar
+composer.lock
+
+# NPM
+/node_modules
+npm-debug.log
+yarn-error.log
+yarn.lock
+package-lock.json
+
+# Assets
+/public/build
+/public/vendor
+/public/css
+/public/js
+/public/mix-manifest.json
+
+# Development & Editors
+/.idea
+/.vscode
+/.vs
+/.history
+*.swp
+*.swo
+*~
+.project
+.buildpath
+.settings/
+*.sublime-*
+
+# Testing
+/coverage
+.phpunit.cache
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+desktop.ini
+
+# Backup files
+*.back
+*.backup
+*.old
+*.orig
+*.save
+*.tmp
+
+# Database files
+*.sql
+*.sqlite
+database/database.sqlite*
+dump.sql
+
+# Logs
+*.log
+laravel.log
+
+# Laravel specific
+server.php
+.styleci.yml
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+
+# Deployment
+docker-compose.override.yml
+deploy.php
+deployer.log
+
+# Laravel Sail
+/.docker
+/docker-compose.yml
